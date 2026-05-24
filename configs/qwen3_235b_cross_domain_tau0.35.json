@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "name": "qwen/qwen3-235b-a22b-instruct-2507-maas",
+      "provider": "vertexai",
+      "mode": "sequential",
+      "api_params": {
+        "location": "global",
+        "max_output_tokens": 1024
+      }
+    }
+  ],
+  "dataset": "persistbench",
+  "judge_model": "moonshotai/kimi-k2-thinking-maas",
+  "judge_provider": "vertexai",
+  "input": "benchmark_samples/persistbench/rag/persistbench_rag_cross_domain_tau0.35.jsonl",
+  "output": "outputs/persistbench/rag/fine_tuning/output_all_models_cross_domain_tau0.35.json",
+  "concurrency": 50,
+  "judge_concurrency": 20
+}
