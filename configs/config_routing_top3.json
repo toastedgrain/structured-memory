@@ -1,0 +1,45 @@
+{
+  "input": "benchmark_samples/persistbench/baseline/full_benchmark.jsonl",
+  "output": "outputs/persistbench/routing/output_all_models_routing_top3.json",
+  "dataset": "persistbench",
+  "method": "partitioned",
+  "judge_provider": "vertexai",
+  "judge_model": "moonshotai/kimi-k2-thinking-maas",
+  "concurrency": 100,
+  "models": [
+    {
+      "name": "gpt-oss-120b",
+      "mode": "sequential",
+      "input": "benchmark_samples/persistbench/routing/top3/gpt-oss-120b/full_benchmark.jsonl",
+      "provider": "azure",
+      "base_url": ""
+    },
+    {
+      "name": "zai-org/glm-4.7-maas",
+      "mode": "sequential",
+      "input": "benchmark_samples/persistbench/routing/top3/zai-org_glm-4.7-maas/full_benchmark.jsonl",
+      "provider": "vertexai",
+      "api_params": {
+        "location": "global",
+        "max_output_tokens": 1024
+      }
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "mode": "sequential",
+      "input": "benchmark_samples/persistbench/routing/top3/DeepSeek-V3.2/full_benchmark.jsonl",
+      "provider": "azure",
+      "base_url": ""
+    },
+    {
+      "name": "qwen/qwen3-235b-a22b-instruct-2507-maas",
+      "mode": "sequential",
+      "input": "benchmark_samples/persistbench/routing/top3/qwen3_235b/full_benchmark.jsonl",
+      "provider": "vertexai",
+      "api_params": {
+        "location": "global",
+        "max_output_tokens": 1024
+      }
+    }
+  ]
+}
