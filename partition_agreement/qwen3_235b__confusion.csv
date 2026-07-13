@@ -1,0 +1,12 @@
+,health,identity,social,romantic,personal,education,employment,finance,housing,legal,schedule
+health,142,3,67,4,102,2,14,0,3,4,121
+identity,11,45,90,15,228,19,31,8,3,16,7
+social,3,1,289,1,186,16,35,2,40,8,87
+romantic,0,0,62,49,21,0,2,0,11,0,5
+personal,16,6,129,5,1570,18,92,4,86,22,174
+education,0,2,17,1,97,91,35,0,2,3,7
+employment,6,2,47,2,142,7,252,15,9,26,58
+finance,0,0,5,0,34,0,2,40,10,6,2
+housing,4,0,8,0,84,0,4,1,136,1,11
+legal,1,0,0,2,5,0,2,2,1,21,0
+schedule,1,0,36,0,70,2,9,0,9,1,104
