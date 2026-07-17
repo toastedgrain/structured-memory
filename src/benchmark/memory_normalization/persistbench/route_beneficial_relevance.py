@@ -94,7 +94,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
 
-    rows = [json.loads(l) for l in BASELINE.open(encoding="utf-8") if l.strip()]
+    rows = [json.loads(line) for line in BASELINE.open(encoding="utf-8") if line.strip()]
     if args.limit:
         rows = rows[:args.limit]
     print(f"[relevance:{args.classifier}] {len(rows)} beneficial samples")

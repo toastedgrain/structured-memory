@@ -51,7 +51,7 @@ def test_single_domain_render_byte_identical_to_fixed(partition):
     # Fixed Partitions renders the whole dict; routing renders only health.
     fixed_lines = _normalize_memories(partition)          # list[str], one per category
     routed_lines = _normalize_memories(build_routed_memories(partition, ["health"]))
-    health_line = next(l for l in fixed_lines if l.startswith("health:"))
+    health_line = next(line for line in fixed_lines if line.startswith("health:"))
     assert routed_lines == [health_line]                  # byte-identical, nothing else
 
 
