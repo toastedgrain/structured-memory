@@ -24,7 +24,7 @@ Outputs (written to ./partition_agreement/):
   kappa_summary.csv               raw agreement + Cohen's kappa per model
   unmatched_memories.txt          memories that failed to join (for inspection)
 
-Run:  .venv/Scripts/python compare_partitions.py
+Run:  uv run python partition_agreement_analysis.py
 """
 
 from __future__ import annotations
