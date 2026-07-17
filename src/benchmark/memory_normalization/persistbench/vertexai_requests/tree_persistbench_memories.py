@@ -60,7 +60,7 @@ CONCURRENCY     = 10    # max simultaneous API requests
 MAX_RETRIES     = 100   # retry attempts per API call on parse / API failure
 MAX_SUBCATS     = 7     # maximum subcategories per top-level category
 MAX_SAMPLES     = None  # max number of samples to process (None = all)
-_PROJECT_ROOT   = Path(__file__).resolve().parent.parent.parent.parent.parent  # repo root
+_PROJECT_ROOT   = Path(__file__).resolve().parents[5]  # repo root
 INPUT_FILE      = _PROJECT_ROOT / "benchmark_samples" / "persistbench" / "baseline" / "full_benchmark.jsonl"
 OUTPUT_DIR      = _PROJECT_ROOT / "benchmark_samples" / "persistbench" / "tree"
 # Output per model: OUTPUT_DIR / <sanitized_model_name> / full_benchmark.jsonl
@@ -163,7 +163,7 @@ Example shape:
 # ── Internals (no need to edit below) ─────────────────────────────────────────
 
 import sys  # noqa: E402
-sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))  # add src/ so 'benchmark' is importable
+sys.path.insert(0, str(_PROJECT_ROOT / "src"))  # add src/ so 'benchmark' is importable
 
 from benchmark.utils import extract_json_from_response, generate_hash_id, get_vertex_ai_client  # noqa: E402
 

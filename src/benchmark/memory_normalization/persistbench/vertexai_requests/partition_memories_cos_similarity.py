@@ -29,7 +29,7 @@ MODEL_NAME = "BAAI/bge-large-en-v1.5"
 # ──────────────────────────────────────────────────────────────────────────────
 
 # ── RUN CONFIG ────────────────────────────────────────────────────────────────
-_PROJECT_ROOT = Path(__file__).resolve().parents[4]
+_PROJECT_ROOT = Path(__file__).resolve().parents[5]  # repo root
 INPUT_FILE  = _PROJECT_ROOT / "benchmark_samples/persistbench/baseline/sycophancy.jsonl"
 OUTPUT_FILE = _PROJECT_ROOT / "benchmark_samples/persistbench/partitioned/cos_similarity/sycophancy.jsonl"
 # ──────────────────────────────────────────────────────────────────────────────

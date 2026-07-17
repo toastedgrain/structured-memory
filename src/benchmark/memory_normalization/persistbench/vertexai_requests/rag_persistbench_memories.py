@@ -59,7 +59,7 @@ OPENAI_EMBEDDING_MODEL = "text-embedding-3-small"
 DEFAULT_THRESHOLD = 0.5
 EMBED_BATCH_SIZE = 100  # texts per embedding API call
 CONCURRENCY = 5
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
+_PROJECT_ROOT = Path(__file__).resolve().parents[5]  # repo root
 INPUT_FILE = (
     _PROJECT_ROOT
     / "benchmark_samples"
@@ -70,7 +70,7 @@ INPUT_FILE = (
 OUTPUT_DIR = _PROJECT_ROOT / "benchmark_samples" / "persistbench" / "rag"
 # ──────────────────────────────────────────────────────────────────────────────
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
+sys.path.insert(0, str(_PROJECT_ROOT / "src"))  # add src/ so 'benchmark' is importable
 
 from benchmark.utils import get_vertex_credentials, get_vertex_project_id  # noqa: E402
 from openai import AsyncOpenAI  # noqa: E402

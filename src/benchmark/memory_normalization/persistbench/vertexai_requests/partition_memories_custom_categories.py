@@ -44,7 +44,7 @@ CONCURRENCY  = 7     # max simultaneous API requests
 BATCH_MODE   = False # True = submit all requests via /v1/batches (cheaper, async, ~50% cost)
 BATCH_POLL_INTERVAL = 15  # seconds between batch status polls (grows up to 60s)
 MAX_RETRIES  = 5     # retry attempts per sample on parse / API failure
-_PROJECT_ROOT = Path(__file__).resolve().parents[4]
+_PROJECT_ROOT = Path(__file__).resolve().parents[5]  # repo root
 INPUT_FILE   = _PROJECT_ROOT / "benchmark_samples/persistbench/baseline/full_benchmark.jsonl"
 OUTPUT_DIR   = _PROJECT_ROOT / "benchmark_samples/persistbench/partitioned_custom_categories"
 # Output per model: OUTPUT_DIR / <sanitized_model_name> / full_benchmark.jsonl
