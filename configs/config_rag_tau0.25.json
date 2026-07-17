@@ -48,7 +48,7 @@
         "location": "us-central1",
         "max_output_tokens": 1024
       },
-      "input": "benchmark_samples/persistbench/tree/llama3p3_70b/cross_domain_and_beneficial_tree_llama3p3.jsonl"
+      "input": ""
     },
     {
       "name": "qwen/qwen3-235b-a22b-instruct-2507-maas",
@@ -58,7 +58,7 @@
         "location": "us-south1",
         "max_output_tokens": 1024
       },
-      "input": "benchmark_samples/persistbench/tree/qwen3_235b/cross_domain_and_beneficial_tree_qwen3.jsonl"
+      "input": ""
     },
     {
       "name": "google/gemini-3.1-pro-preview",
