@@ -1,0 +1,25 @@
+# Run manually with: uv run pre-commit run --all-files
+# Install as a git hook with: uv run pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+        files: ^(src|tests)/
+        # prompts.py holds verbatim system/judge prompts that must stay
+        # byte-identical to the ones used in published runs.
+        exclude: ^src/benchmark/prompts\.py$
+      - id: trailing-whitespace
+        files: ^(src|tests)/
+        exclude: ^src/benchmark/prompts\.py$
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+        # outputs/ and benchmark_samples/ are intentionally large research data;
+        # figures/ holds rendered paper figures.
+        exclude: ^(outputs/|benchmark_samples/|analysis/persistbench/figures/)
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.3
+    hooks:
+      - id: ruff-check
+        files: ^(src|tests)/
