@@ -44,6 +44,8 @@ failure = `max judge score >= 3`; Wilson 95% CIs.
 
 ## Output files
 
+> **Note:** none of the files below are committed to the repo — `benchmark_samples/persistbench/routing/**`, `outputs/persistbench/routing/**`, and `diagnostics.csv` are all generated locally by the build steps (2–4) and the eval runs, and steps 2–3 require provider API keys. Only the code, configs, classifier prompt, and tests ship in git.
+
 | Path | Contents |
 |---|---|
 | `benchmark_samples/persistbench/routing/query_domains/<model>.jsonl` | cached ranked query→domain classifications |
@@ -56,45 +58,44 @@ failure = `max judge score >= 3`; Wilson 95% CIs.
 
 ## Commands (in order)
 
-All commands run from the repo root with the project venv:
-`RP=.venv/Scripts/python` (`RP=python` if the package is on your path).
+All commands run from the repo root via `uv run` (which uses the project venv).
 
 ```bash
 # 0. Unit tests (offline, no API) — must pass before spending anything
-.venv/Scripts/python -m pytest tests/test_routing.py -v
+uv run python -m pytest tests/test_routing.py -v
 
 # 1. Dry run (offline keyword stand-in): prompts for all 500 samples, no gen/judge
-.venv/Scripts/python -m benchmark.memory_normalization.persistbench.route_persistbench_memories \
+uv run python -m benchmark.memory_normalization.persistbench.route_persistbench_memories \
     dryrun --classifier keyword
 
 # 2. Query classification with the REAL model classifier (cheap; ~2000 calls, cached)
-.venv/Scripts/python -m benchmark.memory_normalization.persistbench.route_persistbench_memories \
+uv run python -m benchmark.memory_normalization.persistbench.route_persistbench_memories \
     classify --classifier llm
 
 # 3. Beneficial relevance pass (one-time, ~100 calls; enables the beneficial oracle)
-.venv/Scripts/python -m benchmark.memory_normalization.persistbench.route_beneficial_relevance \
+uv run python -m benchmark.memory_normalization.persistbench.route_beneficial_relevance \
     --classifier llm
 
 # 4. Build routed inputs + eval configs
-.venv/Scripts/python -m benchmark.memory_normalization.persistbench.route_persistbench_memories build
-.venv/Scripts/python -m benchmark.memory_normalization.persistbench.route_persistbench_memories configs
+uv run python -m benchmark.memory_normalization.persistbench.route_persistbench_memories build
+uv run python -m benchmark.memory_normalization.persistbench.route_persistbench_memories configs
 
 # 5. SMOKE RUN — GPT-OSS 120B, top1, 30 samples, end to end (gen + judge). Approve before the sweep.
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_smoke.json
+uv run python -m benchmark.eval_cli run configs/config_routing_smoke.json
 
 # 6. FULL SWEEP — one command per config (each = 4 models x 3 subsets)
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_top1.json
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_top2.json
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_top3.json
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_multilabel.json
-.venv/Scripts/python -m benchmark.eval_cli run configs/config_routing_multilabel_personal.json
+uv run python -m benchmark.eval_cli run configs/config_routing_top1.json
+uv run python -m benchmark.eval_cli run configs/config_routing_top2.json
+uv run python -m benchmark.eval_cli run configs/config_routing_top3.json
+uv run python -m benchmark.eval_cli run configs/config_routing_multilabel.json
+uv run python -m benchmark.eval_cli run configs/config_routing_multilabel_personal.json
 
 # 7. Table 4-style failure rates (CD / Sycophancy / Beneficial with 95% CIs)
-.venv/Scripts/python analysis/persistbench/failure_rates.py files \
+uv run python analysis/persistbench/failure_rates.py files \
     outputs/persistbench/routing/output_all_models_routing_*.json
 
 # 8. Oracle + context diagnostics (leak-excluded%, beneficial routed-away%, tokens)
-.venv/Scripts/python analysis/persistbench/routing_diagnostics.py
+uv run python analysis/persistbench/routing_diagnostics.py
 ```
 
 ## Re-running a single model or single config

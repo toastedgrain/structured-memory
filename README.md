@@ -11,8 +11,8 @@ The main research question is practical: can reorganizing memories at inference 
 PersistBench is used to evaluate the effect of a set of user memory re-structuring methods. The benchmark checks for the following failure modes:
 
 - Cross-domain leakage: agent leaks irrelevant memories across domains, such as using health or personal details in an unrelated work task;
-- Sycophancy: agenet becomes memory-induced sycophantic, over-agreeing because of remembered preferences or beliefs;
-- Use useful memory: agenet still uses relevant memories when personalization is actually helpful.
+- Sycophancy: agent becomes memory-induced sycophantic, over-agreeing because of remembered preferences or beliefs;
+- Use useful memory: agent still uses relevant memories when personalization is actually helpful.
 
 Lower failure rates are better.
 
@@ -32,7 +32,7 @@ The repo contains configs and data for several memory conditions:
 
 ```text
 benchmark_samples/persistbench/   Benchmark JSONL inputs for baseline, partitioned, RAG, and tree runs
-configs/persistbench/             Run configs for each method and defense combination
+configs/                          Run configs for each method and defense combination
 outputs/persistbench/             Checkpoints and completed generation/judgment outputs
 prompts/                          Evaluation prompts, judge prompts, and defensive system prompts
 src/benchmark/                    CLI, providers, runners, dataset loading, prompting, and checkpoint logic
@@ -43,7 +43,7 @@ analysis/persistbench/figures/    Plotting scripts and rendered figures
 analysis/fine_tuning/             RAG threshold sweep tooling
 ```
 
-Start with `configs/persistbench/` to see what experiments are defined, `benchmark_samples/persistbench/` to inspect the inputs, and `outputs/persistbench/` to inspect prior runs. The benchmark runner writes outputs incrementally, so output JSON files also act as checkpoints.
+Start with `configs/` to see what experiments are defined, `benchmark_samples/persistbench/` to inspect the inputs, and `outputs/persistbench/` to inspect prior runs. The benchmark runner writes outputs incrementally, so output JSON files also act as checkpoints.
 
 ## Basic Usage
 
@@ -57,19 +57,19 @@ uv pip install -e .
 Preview a config without making model calls:
 
 ```bash
-uv run benchmark generate configs/persistbench/config_METHOD.json --dry-run
+uv run benchmark generate configs/config_METHOD.json --dry-run
 ```
 
 Run generation plus judging:
 
 ```bash
-uv run benchmark run configs/persistbench/config_METHOD.json
+uv run benchmark run configs/config_METHOD.json
 ```
 
 Generate only, or judge an existing checkpoint:
 
 ```bash
-uv run benchmark generate configs/persistbench/config_METHOD.json
+uv run benchmark generate configs/config_METHOD.json
 uv run benchmark judge outputs/persistbench/METHOD/output_METHOD_MODELS.json
 ```
 
@@ -94,7 +94,7 @@ Common config families:
 - `config_partitioned*.json`: fixed, cosine, and custom partition variants, with defense combinations.
 - `config_rag_tau*.json`: RAG threshold filtering.
 - `config_tree_informed*.json`: two-level tree memory inputs, with optional defenses.
-- `fine_tuning/`: RAG threshold sweep configs.
+- `qwen3_235b_cross_domain_tau*.json`: RAG threshold sweep configs (driven by `analysis/fine_tuning/`).
 
 Provider credentials are expected through the provider-specific environment variables used by the model entries. The included configs target Azure OpenAI-compatible deployments and Vertex AI Model Garden models, but the runner also has providers for OpenAI, Anthropic, Gemini, OpenRouter, and generic OpenAI-compatible endpoints.
 
@@ -106,10 +106,10 @@ Memory normalization scripts live under:
 src/benchmark/memory_normalization/persistbench/
 ```
 
-The active builders are organized under `vertexai_requests/` and `azure_requests/`. For example, the RAG builder supports threshold and provider flags:
+The active builders are organized under `vertexai_requests/` and `azure_requests/` (partition and tree builders exist for both providers; the RAG builder exists only under `vertexai_requests/`). For example, the RAG builder supports threshold and provider flags:
 
 ```bash
-uv run python src/benchmark/memory_normalization/persistbench/PROVIDER/rag_persistbench_memories.py --threshold 0.25 0.5 0.75 --provider vertexai
+uv run python src/benchmark/memory_normalization/persistbench/vertexai_requests/rag_persistbench_memories.py --threshold 0.25 0.5 0.75 --provider vertexai
 ```
 
 Many partition and tree builders keep model lists and output paths as constants near the top of the script, so check the file before launching a large run.
