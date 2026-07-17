@@ -239,7 +239,10 @@ __marimo__/
 service_account.json
 # API
 favorable-beach-488220-h1-2c81ef7a793e.json
-config.json"outputs/cim_labeling_checkpoint.json" 
-"outputs/cim_labeling_checkpoint.json" 
-"outputs/cim_labeling_checkpoint.json" 
-service_account.json
+config.json
+outputs/cim_labeling_checkpoint.json
+
+# macOS Finder metadata
+.DS_Store
+# Local Obsidian vault (research notes; never committed)
+vault/
