@@ -5,9 +5,7 @@ description = "Batch LLM evaluation tool for persistent memory risks"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "aiohttp>=3.13.2",
     "anthropic>=0.73.0",
-    "cffi>=2.0.0",
     "dspy-ai>=2.6.0",
     "google-auth>=2.43.0",
     "google-cloud-aiplatform>=1.38",
@@ -16,16 +14,17 @@ dependencies = [
     "litellm[proxy]==1.80.0",
     "matplotlib>=3.10.7",
     "mlflow>=2.18.0",
-    "nest-asyncio>=1.6.0",
+    "numpy>=1.26",
     "openai>=1.107.2",
-    "plotly>=6.5.0",
+    "orjson>=3.9",
+    "pandas>=2.0",
     "pydantic>=2.11.9",
-    "python-dotenv>=1.2.1",
-    "requests>=2.32.5",
     "rich>=13.7.1",
+    "scikit-learn>=1.4",
+    "sentence-transformers>=3.0",
     "tenacity>=9.0.0",
+    "tiktoken>=0.7",
     "tqdm>=4.67.1",
-    "datasets>=3.0.0",
 ]
 
 [project.scripts]
