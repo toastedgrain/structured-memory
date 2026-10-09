@@ -116,4 +116,21 @@ Many partition and tree builders keep model lists and output paths as constants 
 
 ## Citation
 
-This repo builds on PersistBench. If you use the benchmark samples or evaluation setup, cite the upstream PersistBench work and this repository or associated paper as appropriate.
+If you use this repository, please cite the associated paper:
+
+Hannoon, Hakeem, Zhao, Andrew, Narayan, Mihir, Goyal, Sharvin, and Sheth, Ivaxi. (2026). *Mitigating Over-Personalization in LLMs via Structured Memory*. arXiv:2608.08300 [cs.AI]. [https://arxiv.org/abs/2608.08300](https://arxiv.org/abs/2608.08300). DOI: [10.48550/arXiv.2608.08300](https://doi.org/10.48550/arXiv.2608.08300).
+
+```bibtex
+@misc{hannoon2026mitigatingoverpersonalizationllmsstructured,
+  title = {Mitigating Over-Personalization in {LLMs} via Structured Memory},
+  author = {Hakeem Hannoon and Andrew Zhao and Mihir Narayan and Sharvin Goyal and Ivaxi Sheth},
+  year = {2026},
+  eprint = {2608.08300},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  doi = {10.48550/arXiv.2608.08300},
+  url = {https://arxiv.org/abs/2608.08300}
+}
+```
+
+This repo builds on PersistBench. If you use the benchmark samples or evaluation setup, please also cite the upstream PersistBench work.
